@@ -6,5 +6,4 @@
 
 - 安装：Blender 4.3+ → 编辑 → 偏好设置 → 插件 → 从磁盘安装 → 选择 `FourView_Bake_0.4.3.zip`。
 - 已验证：Linux Blender 4.3.2 安装、渲染、原 UV 回烘；测试场景验证了被遮住的区域不会误涂。
-- 待验证：Windows 上真实 Codex CLI 生图，以及 Photoshop / Substance 3D Painter 联动。
 - 许可：GNU GPL v3 或更高版本，允许商用；再次分发需遵守 GPL。源码包含在公开仓库及源码包中。
