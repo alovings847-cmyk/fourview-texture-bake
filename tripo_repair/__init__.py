@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 bl_info = {
-    "name": "四视图白模贴图烘焙", "author": "Codex", "version": (1, 0, 0),
+    "name": "四视图白模贴图烘焙", "author": "Codex", "version": (0, 4, 3),
     "blender": (4, 3, 0), "location": "3D View > Sidebar > Tripo",
     "category": "Material",
 }
@@ -64,7 +64,7 @@ def geometry(context, obj):
         uv = coords[loops]
         if not np.isfinite(vertices).all() or not np.isfinite(uv).all():
             raise ValueError("网格坐标或 UV 包含无效数值")
-        if uv.min() < -1e-5 or uv.max() > 1.00001:
+        if uv.min() < -1e-5 or uv.max() > 0.4.30001:
             raise ValueError("当前版本仅支持单个 0–1 UV 图块")
         if np.linalg.det(matrix[:3, :3]) < 0:
             indices = indices[:, [0, 2, 1]]
@@ -141,7 +141,7 @@ def render_views(context, obj, frames, job, mode="repair"):
             ramp = tree.nodes.new('ShaderNodeMapRange')
             ramp.clamp = True
             ramp.inputs['From Min'].default_value = .0
-            ramp.inputs['From Max'].default_value = 1.0
+            ramp.inputs['From Max'].default_value = 0.4.3
             ramp.inputs['To Min'].default_value = .26
             ramp.inputs['To Max'].default_value = .88
             tree.links.new(facing.outputs['Value'], ramp.inputs['Value'])
@@ -162,7 +162,7 @@ def render_views(context, obj, frames, job, mode="repair"):
             tree.links.new(orbit.outputs['Vector'], facing.inputs[1])
             depth = tree.nodes.new('ShaderNodeCameraData')
             depth_ramp = tree.nodes.new('ShaderNodeMapRange')
-            depth_ramp.inputs['To Min'].default_value = 1.0
+            depth_ramp.inputs['To Min'].default_value = 0.4.3
             depth_ramp.inputs['To Max'].default_value = .66
             tree.links.new(depth.outputs['View Z Depth'], depth_ramp.inputs['Value'])
             shade = tree.nodes.new('ShaderNodeMath')
