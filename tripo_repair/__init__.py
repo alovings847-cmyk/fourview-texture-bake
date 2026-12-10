@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 bl_info = {
-    "name": "四视图白模贴图烘焙", "author": "Codex", "version": (0, 4, 3),
+    "name": "四视图白模贴图烘焙", "author": "Codex", "version": (1, 0, 0),
     "blender": (4, 3, 0), "location": "3D View > Sidebar > Tripo",
     "category": "Material",
 }
